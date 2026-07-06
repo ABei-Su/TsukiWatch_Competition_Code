@@ -1,0 +1,33 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Build outputs
+build/
+dist/
+*.elf
+*.hex
+*.bin
+*.map
+*.o
+*.obj
+*.exe
+
+# IDE / OS
+.vscode/
+.idea/
+*.user
+*.uvprojx.user
+.DS_Store
+Thumbs.db
+
+# Archives generated for competition submission
+*.rar
+*.zip
+release_packages/
+
+# Logs / temporary files
+*.log
+*.tmp

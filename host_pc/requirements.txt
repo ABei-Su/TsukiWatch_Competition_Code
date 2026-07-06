@@ -1,0 +1,2 @@
+# Optional. Tkinter is included with most Python installations.
+bleak>=0.22.0
