@@ -1,83 +1,35 @@
-﻿# TsukiWatch 多维体征监测穿戴终端代码包
+﻿# TsukiWatch 澶氱淮浣撳緛鐩戞祴绌挎埓缁堢浠ｇ爜鍖?
+鏈唬鐮佸寘渚濇嵁 `璁捐鎶ュ憡.docx` 涓庢墍缁欑‖浠跺師鐞嗗浘/PCB鎴浘鏁寸悊锛岄潰鍚戞瘮璧涙彁浜や笌鍚庣画鏍锋満璋冭瘯銆傚伐绋嬮粯璁ゆ寜瀹為檯鍘熺悊鍥句腑鐨勫櫒浠剁粍缁囷細
 
-本仓库根据硬件原理图、PCB 截图和项目计划书整理，面向嵌入式芯片设计大赛提交与样机调试使用。代码覆盖主控固件、BLE 通信桥接、传感器驱动、低功耗管理、本地显示屏 UI、上位机展示程序和提交打包脚本。
-
-## 硬件功能覆盖
-
-- 主控：STM32U575 / STM32U5 系列，兼容 STM32U595 低功耗设计思路。
-- 体征传感：MAX30102 / MAX30101 光学心率血氧传感器。
-- 姿态传感：LIS2DW12 三轴低功耗加速度计，预留运动状态扩展接口。
-- 蓝牙通信：STM32WBA / STM32WB0 BLE 协处理器，负责数据转发与无线连接。
-- 安全认证：STSAFE-A110 I2C 安全单元。
-- NFC 配对：ST25DV64KC 动态 NFC Tag。
-- 电源管理：BQ25186 充电管理、电池电压、VBUS、充电状态和低功耗入口。
-- 本地交互：PA0 按键、ST7789 1.54 寸 240x240 SPI 显示屏、电容触摸。
-- 参数保存：AT24Cxx EEPROM 保存亮度、采样周期等配置。
-
-## 目录结构
+- 涓绘帶锛歋TM32U575/STM32U5 绯诲垪锛屽吋瀹规姤鍛婁腑鐨?STM32U595 浣庡姛鑰楄璁℃€濊矾銆?- 浣撳緛浼犳劅锛歁AX30102/MAX30101 I2C 鍏夊蹇冪巼琛€姘т紶鎰熷櫒銆?- 濮挎€佷紶鎰燂細LIS2DW12 I2C 涓夎酱浣庡姛鑰楀姞閫熷害璁★紝淇濈暀 BNO085 鎵╁睍浣嶃€?- 钃濈墮锛歋TM32WBA/STM32WB0 BLE 鍗忓鐞嗗櫒锛岄€氳繃涓插彛鎴栬嚜瀹氫箟鏈嶅姟杞彂鏁版嵁銆?- 瀹夊叏锛歋TSAFE-A110 I2C 瀹夊叏鍗曞厓銆?- NFC锛歋T25DV64KC I2C 鍔ㄦ€?NFC Tag銆?- 鐢垫簮锛欱Q25186 鍏呯數绠＄悊锛孡DO 渚涚數杞ㄧ姸鎬佺鐞嗐€?- 浜や簰锛歅A0 鎸夐敭銆丱LED/鏄剧ず杞帓绾块瑙堟暟鎹崗璁€?
+## 鐩綍缁撴瀯
 
 ```text
-firmware/stm32u5_app/          STM32U5 主控固件，包含应用层、服务层和驱动层
-firmware/stm32wba_ble_bridge/  BLE 协处理器桥接协议示例
-host_pc/                       Python 上位机展示与调试工具
-docs/                          通信协议、移植说明、比赛提交说明和硬件映射表
-sample_data/                   上位机离线演示样例数据
-tools/                         发布压缩包打包脚本
+firmware/stm32u5_app/          STM32U5涓绘帶鍥轰欢锛岄┍鍔ㄥ眰/鏈嶅姟灞?搴旂敤灞傚垎灞?firmware/stm32wba_ble_bridge/  BLE鍗忓鐞嗘ˉ鎺ュ崗璁ず渚?host_pc/                       Python涓婁綅鏈哄睍绀轰笌璋冭瘯宸ュ叿
+docs/                          鏁版嵁鍗忚銆佺Щ妞嶈鏄庛€佹瘮璧涙彁浜よ鏄?sample_data/                   涓婁綅鏈虹绾挎紨绀烘牱渚嬫暟鎹?tools/                         鎵撳寘鑴氭湰
 ```
 
-## 快速运行上位机
-
-在 Windows 终端中运行：
+## 蹇€熻繍琛屼笂浣嶆満
 
 ```powershell
-cd /d "C:\Users\SuYanPei\Desktop\嵌入式芯片设计大赛\TsukiWatch_Competition_Code\host_pc"
+cd .\host_pc
 python -m tsukiwatch_pc.app --demo
 ```
 
-`--demo` 模式不需要真实硬件，会自动生成心率、血氧、运动状态、电源状态、安全认证、缓存同步和屏幕预览数据。
-
-如果后续连接真实 BLE 样机，可安装 `bleak` 后运行：
-
+娌℃湁鐪熷疄纭欢鏃朵娇鐢?`--demo`锛岀晫闈細鑷姩鐢熸垚蹇冪巼銆佽姘с€佽繍鍔ㄧ姸鎬併€佺紦瀛樺悓姝ュ拰瀹夊叏鐘舵€佹暟鎹€傝嫢瀹夎 `bleak` 骞朵娇鐢ㄧ湡瀹?BLE锛屽彲杩愯锛?
 ```powershell
 pip install bleak
 python -m tsukiwatch_pc.app --ble
 ```
 
-## 固件移植方式
+## 鍥轰欢浣跨敤鏂瑰紡
 
-1. 使用 STM32CubeMX 生成 STM32U575 / STM32U595 HAL 工程。
-2. 将 `firmware/stm32u5_app` 下的 `App`、`Drivers`、`Services` 目录复制到 Cube 工程。
-3. 在 Cube 工程中启用 I2C、SPI、USART、GPIO EXTI、RTC/TIM 和低功耗相关配置。
-4. 根据实物连线修改 `App/Inc/tsuki_config.h` 中的总线句柄、引脚和器件地址。
-5. 在 `main.c` 初始化 HAL 后调用 `TsukiApp_Init()`，主循环中周期调用 `TsukiApp_Task()`。
+1. 鐢?STM32CubeMX 鐢熸垚 STM32U575/STM32U595 HAL 宸ョ▼銆?2. 灏?`firmware/stm32u5_app` 涓嬬殑 `App`銆乣Drivers`銆乣Services` 鐩綍澶嶅埗杩?Cube 宸ョ▼銆?3. 鍦?Cube 宸ョ▼涓惎鐢?I2C銆丼PI銆乁SART銆丟PIO EXTI銆丷TC/TIM銆佷綆鍔熻€楅厤缃€?4. 鏍规嵁瀹炵墿杩炵嚎淇敼 `App/Inc/tsuki_config.h` 涓殑鎬荤嚎鍙ユ焺銆佸紩鑴氬拰鍣ㄤ欢鍦板潃銆?5. 鍦?`main.c` 鍒濆鍖?HAL 鍚庤皟鐢?`TsukiApp_Init()`锛屼富寰幆璋冪敤 `TsukiApp_Task()`銆?
+## 浜や粯璇存槑
 
-## 上位机功能
+`tools/package_release.ps1` 浼氱敓鎴愬彲鎻愪氦鍘嬬缉鍖呫€傝嫢鏈哄櫒瀹夎 WinRAR 鎴?7-Zip锛屼細浼樺厛鐢熸垚 `.rar`锛涘惁鍒欑敓鎴?`.zip` 浣滀负鏇夸唬銆?
 
-上位机采用彩色仪表盘界面，包含：
+## 本次增强说明
 
-- 心率、血氧、运动状态和信号质量卡片。
-- 实时趋势曲线。
-- 电池电量、VBUS、充电状态和低功耗入口。
-- STSAFE、NFC、EEPROM、LCD、触摸和 BLE 自检矩阵。
-- 板载屏 UI 预览。
-- BLE / 串口协议数据解析和日志显示。
+新版增加 ST7789 240x240 SPI 显示屏、电容触摸、PA0按键事件、AT24Cxx设置保存、电源状态、整机诊断、UI页面和扩展BLE命令。硬件到代码对应关系见 docs/hardware_feature_map.md。
 
-## 交付说明
-
-`tools/package_release.ps1` 用于生成比赛提交压缩包。如果电脑安装了 WinRAR 或 7-Zip，会优先生成 `.rar`；否则生成 `.zip` 作为替代。
-
-当前已经生成的 RAR 压缩包位置：
-
-```text
-C:\Users\SuYanPei\Desktop\嵌入式芯片设计大赛\release_packages\TsukiWatch_Competition_Code_20260706_152647.rar
-```
-
-## GitHub 仓库地址
-
-```text
-https://github.com/ABei-Su/TsukiWatch_Competition_Code
-```
-
-## 注意事项
-
-本代码包定位为比赛工程源码与样机调试基础。MAX3010x 心率 / 血氧算法为趋势展示级实现，不作为医疗诊断算法。若后续需要医疗级精度，应加入完整 PPG 滤波、峰值检测、运动伪迹抑制和标定流程。
