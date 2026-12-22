@@ -1,6 +1,10 @@
-﻿# TsukiWatch 多维体征监测穿戴终端代码包
+![TsukiWatch · STM32U5   /   BLE](.github/overview.svg)
 
-本仓库根据硬件原理图、PCB 截图和项目计划书整理，面向嵌入式芯片设计大赛提交与样机调试使用。代码覆盖主控固件、BLE 通信桥接、传感器驱动、低功耗管理、本地显示屏 UI、上位机展示程序和提交打包脚本。
+# TsukiWatch · 多维体征监测穿戴终端
+
+从腕端采集、低功耗管理到蓝牙传输和上位机显示。没有样机时，可用模拟数据预览心率、血氧和运动状态。
+
+**[上位机演示](host_pc/)　 · 　[通信协议](docs/protocol.md)　 · 　[固件移植](docs/porting_notes.md)**
 
 ## 硬件功能覆盖
 
@@ -27,10 +31,10 @@ tools/                         发布压缩包打包脚本
 
 ## 快速运行上位机
 
-在 Windows 终端中运行：
+在仓库根目录打开 PowerShell，依次运行以下命令。后续 BLE 命令也在 `host_pc` 下执行。
 
 ```powershell
-cd /d "C:\Users\SuYanPei\Desktop\嵌入式芯片设计大赛\TsukiWatch_Competition_Code\host_pc"
+Set-Location .\host_pc
 python -m tsukiwatch_pc.app --demo
 ```
 

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 232" role="img" aria-label="TsukiWatch">
+<title>TsukiWatch</title>
+<style>:root{--bg:#0c1928;--ink:#f5f8fc;--accent:#FC96AA}
+.bg,.face{fill:var(--bg,#0c1928)} .accent,.solid{fill:var(--accent,#FC96AA)} .line{stroke:var(--accent,#FC96AA)} .title{fill:var(--ink,#f5f8fc)}</style>
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" class="accent" opacity=".23"/></pattern></defs>
+<rect width="1100" height="232" rx="20" class="bg"/>
+<rect x="610" y="12" width="472" height="208" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif"><rect x="49" y="43" width="26" height="4" class="accent"/>
+<text x="90" y="51" class="accent" font-size="16" font-weight="bold" letter-spacing="3">WEARABLE SYSTEMS</text>
+<text x="46" y="135" class="title" font-weight="bold" font-size="68" letter-spacing="-2">TsukiWatch</text>
+<text x="50" y="188" class="accent" font-family="Consolas,monospace" font-size="21" letter-spacing="1.5">STM32U5   /   BLE</text></g>
+<g transform="translate(847 116)" fill="none" class="line" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><rect x="-36" y="-81" width="72" height="162" rx="15"/><g class="face"><rect x="-62" y="-56" width="124" height="112" rx="23"/></g><path d="M-162 0H-29L-15 -18L0 31L17 -35L29 0H161" /><circle cx="155" cy="0" r="6" class="solid"/><path d="M-10 40H10" /></g></svg>
