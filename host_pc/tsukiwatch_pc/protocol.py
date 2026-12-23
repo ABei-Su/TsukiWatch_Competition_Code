@@ -148,7 +148,12 @@ def decode_one(buffer: bytearray) -> Frame | None:
         if got != want:
             del buffer[0]
             continue
-        packet_type = PacketType(buffer[3])
+        try:
+            packet_type = PacketType(buffer[3])
+        except ValueError:
+            # The CRC covers the entire frame. Never parse nested payload bytes.
+            del buffer[:total]
+            continue
         seq = struct.unpack_from("<H", buffer, 4)[0]
         payload = bytes(buffer[8 : 8 + payload_len])
         del buffer[:total]
